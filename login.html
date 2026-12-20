@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pink Paradise - Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>Pink Paradise 🛍️</h1>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="product.html">Products</a>
+        <a href="cart.html">Cart</a>
+        <a href="login.html">Login</a>
+        <a href="register.html">Register</a>
+    </nav>
+</header>
+
+<section class="about">
+
+    <h2>Welcome Back! 💗</h2>
+
+    <p>Login to your Pink Paradise Account</p>
+
+    <form id="loginForm">
+
+        <input
+            type="email"
+            id="email"
+            placeholder="Enter Your Email"
+            required
+        >
+
+        <input
+            type="password"
+            id="password"
+            placeholder="Enter Password"
+            required
+        >
+
+        <button type="submit" class="btn">
+            Login Now
+        </button>
+
+    </form>
+
+    <p>Don't have an account?</p>
+
+    <a href="register.html">Create Account</a>
+
+</section>
+
+<script>
+
+document.getElementById("loginForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    let email = document.getElementById("email").value;
+    let password = document.getElementById("password").value;
+
+    let savedUser = JSON.parse(localStorage.getItem("user"));
+
+    if (savedUser === null) {
+
+        alert("Please Register Your Account First!");
+
+        window.location.href = "register.html";
+
+        return;
+    }
+
+    if (
+        email === savedUser.email &&
+        password === savedUser.password
+    ) {
+
+        alert("Login Successful! Welcome to Pink Paradise 💗");
+
+        window.location.href = "index.html";
+
+    } else {
+
+        alert("Invalid Email or Password!");
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>

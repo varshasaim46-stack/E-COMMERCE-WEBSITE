@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pink Paradise - Payment</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="payment-page">
+
+<header>
+    <h1>Pink Paradise 🛍️</h1>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="product.html">Products</a>
+        <a href="cart.html">Cart</a>
+        <a href="login.html">Login</a>
+    </nav>
+</header>
+
+<section class="payment-heading">
+    <h2>Payment Details 💗</h2>
+    <p>Complete Your Order</p>
+</section>
+
+<main class="payment-container">
+
+    <div class="payment-card">
+
+        <h2>Delivery Information</h2>
+
+        <form id="paymentForm">
+
+            <input type="text" placeholder="Full Name" required>
+
+            <input type="tel" placeholder="Phone Number"
+                   pattern="[0-9]{10}" maxlength="10" required>
+
+            <textarea placeholder="Enter Your Delivery Address"
+                      required></textarea>
+
+            <h2>Select Payment Method</h2>
+
+            <label class="payment-option">
+                <input type="radio" name="payment"
+                       value="Cash on Delivery" checked>
+                Cash on Delivery
+            </label>
+
+            <label class="payment-option">
+                <input type="radio" name="payment"
+                       value="UPI Payment">
+                UPI Payment
+            </label>
+
+            <label class="payment-option">
+                <input type="radio" name="payment"
+                       value="Credit / Debit Card">
+                Credit / Debit Card
+            </label>
+
+            <div class="payment-total">
+                <h3>Order Total: ₹<span id="paymentTotal">0</span></h3>
+            </div>
+
+            <button type="submit">Place Order 💗</button>
+
+        </form>
+
+    </div>
+
+</main>
+
+<footer>
+    <h3>Pink Paradise 🛍️</h3>
+    <p>Your Style, Your Paradise!</p>
+    <p>© 2026 Pink Paradise. All Rights Reserved.</p>
+</footer>
+
+<script>
+const cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+let subtotal = cart.reduce((sum, item) =>
+    sum + Number(item.price) * Number(item.quantity || 1), 0);
+
+let total = subtotal > 0 ? subtotal + 50 : 0;
+
+document.getElementById("paymentTotal").innerText = total;
+
+document.getElementById("paymentForm").addEventListener("submit",
+function(event) {
+    event.preventDefault();
+
+    if (cart.length === 0) {
+        alert("Your cart is empty!");
+        window.location.href = "product.html";
+        return;
+    }
+
+    let method = document.querySelector(
+        'input[name="payment"]:checked'
+    ).value;
+
+    alert("Order placed successfully! 💗\nPayment Method: " + method);
+
+    localStorage.removeItem("cart");
+
+    window.location.href = "success.html";
+});
+</script>
+
+</body>
+</html>
